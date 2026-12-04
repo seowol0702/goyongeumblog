@@ -10,7 +10,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   --ink:#1A2330;--sub:#515E70;--mute:#8A94A3;
   --bg:#FFFFFF;--gray:#F4F6F9;--gray-2:#F8FAFC;--line:#E6EAF0;
   --cat-blue:#2D6CDF;--cat-green:#0E9F6E;--cat-amber:#D97706;--cat-violet:#6D56D6;
-  --app-w:720px;
+  --app-w:1040px;--read-w:760px;
 }
 body{
   font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
@@ -46,6 +46,7 @@ ul,ol{list-style:none}
 .hero h1{font-size:28px;font-weight:800;line-height:1.4;letter-spacing:-.8px;margin-bottom:12px}
 .hero h1 b{color:#7FB0FF}
 .hero .lead{font-size:15px;color:rgba(255,255,255,.8);line-height:1.65;font-weight:450;margin-bottom:22px}
+.hero-inner{max-width:600px;margin:0 auto}
 
 /* 번호 수집 폼 (히어로 내장) */
 .lead-form{background:#fff;border-radius:18px;padding:20px 18px;box-shadow:0 22px 50px rgba(10,31,60,.3)}
@@ -78,9 +79,10 @@ ul,ol{list-style:none}
 .sec-head .more{font-size:13px;font-weight:600;color:var(--blue)}
 
 /* ===== 카테고리 칩 필터 ===== */
-.cats{display:flex;gap:8px;overflow-x:auto;padding:0 20px 4px;-webkit-overflow-scrolling:touch}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 6px;-webkit-overflow-scrolling:touch}
 .cats::-webkit-scrollbar{display:none}
-.cat-chip{flex-shrink:0;font-size:13px;font-weight:600;color:var(--sub);background:var(--gray);border:1px solid var(--line);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.cat-chip{flex-shrink:0;font-size:13px;font-weight:600;color:var(--sub);background:var(--gray);border:1px solid var(--line);padding:8px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s;user-select:none}
+.cat-chip:hover{border-color:var(--blue);color:var(--blue)}
 .cat-chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 
 /* ===== 글 카드 ===== */
@@ -91,13 +93,30 @@ ul,ol{list-style:none}
 .pc-banner{position:relative;height:160px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;color:#fff;overflow:hidden;background-size:cover;background-position:center;background-color:#0E2A4F}
 .pc-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,40,.1) 0%,rgba(8,20,40,.28) 45%,rgba(8,20,40,.8) 100%)}
 .pc-banner>*{position:relative;z-index:1}
-.pc-banner.c-blue{background-image:url(../img/office.jpg)}
-.pc-banner.c-green{background-image:url(../img/team.jpg)}
-.pc-banner.c-amber{background-image:url(../img/deal.jpg)}
+.pc-banner.c-blue{background-image:url(../img/total.jpg)}
+.pc-banner.c-green{background-image:url(../img/young.jpg)}
+.pc-banner.c-amber{background-image:url(../img/payroll.jpg)}
 .pc-banner.c-violet{background-image:url(../img/docs.jpg)}
 .pc-banner.ph-factory{background-image:url(../img/factory.jpg)}
 .pc-banner.ph-warehouse{background-image:url(../img/warehouse.jpg)}
-.pc-banner.ph-office{background-image:url(../img/busyoffice.jpg)}
+.pc-banner.ph-busyoffice{background-image:url(../img/busyoffice.jpg)}
+.pc-banner.ph-total{background-image:url(../img/total.jpg)}
+.pc-banner.ph-young{background-image:url(../img/young.jpg)}
+.pc-banner.ph-refund{background-image:url(../img/refund.jpg)}
+.pc-banner.ph-smallbiz{background-image:url(../img/smallbiz.jpg)}
+.pc-banner.ph-chart{background-image:url(../img/chart.jpg)}
+.pc-banner.ph-senior{background-image:url(../img/senior.jpg)}
+.pc-banner.ph-docs{background-image:url(../img/docs.jpg)}
+.pc-banner.ph-bank{background-image:url(../img/bank.jpg)}
+.pc-banner.ph-finance{background-image:url(../img/finance.jpg)}
+.pc-banner.ph-parent{background-image:url(../img/parent.jpg)}
+.pc-banner.ph-payroll{background-image:url(../img/payroll.jpg)}
+.pc-banner.ph-accounting{background-image:url(../img/accounting.jpg)}
+.pc-banner.ph-restaurant{background-image:url(../img/restaurant.jpg)}
+.pc-banner.ph-construction{background-image:url(../img/construction.jpg)}
+.pc-banner.ph-startup{background-image:url(../img/startup.jpg)}
+.pc-banner.ph-clinic{background-image:url(../img/clinic.jpg)}
+.pc-banner.ph-logistics{background-image:url(../img/logistics.jpg)}
 .pc-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.3px;background:rgba(255,255,255,.22);backdrop-filter:blur(4px);padding:5px 11px;border-radius:999px;margin-bottom:auto}
 .pc-bignum{font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.25)}
 .pc-body{padding:16px 18px 18px}
@@ -108,14 +127,32 @@ ul,ol{list-style:none}
 .pc-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--mute)}
 
 /* ===== 글 상세(article) ===== */
-.art-banner{position:relative;overflow:hidden;color:#fff;padding:48px 24px 36px;background-size:cover;background-position:center;background-color:#0E2A4F;
-  background-image:linear-gradient(180deg,rgba(14,42,79,.74),rgba(10,31,60,.82))}
-.art-banner.c-blue{background-image:linear-gradient(180deg,rgba(14,42,79,.74),rgba(10,31,60,.82)),url(../img/office.jpg)}
-.art-banner.c-green{background-image:linear-gradient(180deg,rgba(14,42,79,.74),rgba(10,31,60,.82)),url(../img/team.jpg)}
-.art-banner.c-amber{background-image:linear-gradient(180deg,rgba(14,42,79,.74),rgba(10,31,60,.82)),url(../img/deal.jpg)}
-.art-banner.c-violet{background-image:linear-gradient(180deg,rgba(14,42,79,.74),rgba(10,31,60,.82)),url(../img/docs.jpg)}
-.art-banner.ph-factory{background-image:linear-gradient(180deg,rgba(14,42,79,.72),rgba(10,31,60,.8)),url(../img/factory.jpg)}
-.art-banner.ph-warehouse{background-image:linear-gradient(180deg,rgba(14,42,79,.72),rgba(10,31,60,.8)),url(../img/warehouse.jpg)}
+.art-banner{position:relative;overflow:hidden;color:#fff;padding:48px 24px 36px;background-size:cover;background-position:center;background-color:#0E2A4F}
+.art-banner::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(14,42,79,.66),rgba(10,31,60,.82))}
+.art-banner.c-blue{background-image:url(../img/total.jpg)}
+.art-banner.c-green{background-image:url(../img/young.jpg)}
+.art-banner.c-amber{background-image:url(../img/payroll.jpg)}
+.art-banner.c-violet{background-image:url(../img/docs.jpg)}
+.art-banner.ph-factory{background-image:url(../img/factory.jpg)}
+.art-banner.ph-warehouse{background-image:url(../img/warehouse.jpg)}
+.art-banner.ph-busyoffice{background-image:url(../img/busyoffice.jpg)}
+.art-banner.ph-total{background-image:url(../img/total.jpg)}
+.art-banner.ph-young{background-image:url(../img/young.jpg)}
+.art-banner.ph-refund{background-image:url(../img/refund.jpg)}
+.art-banner.ph-smallbiz{background-image:url(../img/smallbiz.jpg)}
+.art-banner.ph-chart{background-image:url(../img/chart.jpg)}
+.art-banner.ph-senior{background-image:url(../img/senior.jpg)}
+.art-banner.ph-docs{background-image:url(../img/docs.jpg)}
+.art-banner.ph-bank{background-image:url(../img/bank.jpg)}
+.art-banner.ph-finance{background-image:url(../img/finance.jpg)}
+.art-banner.ph-parent{background-image:url(../img/parent.jpg)}
+.art-banner.ph-payroll{background-image:url(../img/payroll.jpg)}
+.art-banner.ph-accounting{background-image:url(../img/accounting.jpg)}
+.art-banner.ph-restaurant{background-image:url(../img/restaurant.jpg)}
+.art-banner.ph-construction{background-image:url(../img/construction.jpg)}
+.art-banner.ph-startup{background-image:url(../img/startup.jpg)}
+.art-banner.ph-clinic{background-image:url(../img/clinic.jpg)}
+.art-banner.ph-logistics{background-image:url(../img/logistics.jpg)}
 .art-banner::after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%);border-radius:50%}
 .art-banner>*{position:relative;z-index:1}
 .art-cat{display:inline-block;font-size:12px;font-weight:800;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;margin-bottom:14px}
@@ -171,7 +208,21 @@ ul,ol{list-style:none}
 .footer a.home{color:var(--blue);font-weight:600}
 .footer .fbot{margin-top:12px;font-size:11px;color:#AEB6C2}
 
-/* 데스크탑에서 카드 2열 */
-@media(min-width:640px){
-  .posts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* ===== 반응형 (태블릿·PC에서도 자연스럽게) ===== */
+@media(min-width:620px){
+  .posts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .cats{overflow:visible;flex-wrap:wrap;justify-content:center}
+  /* 글 본문은 읽기 편한 폭으로 가운데 정렬 */
+  .art-body{max-width:var(--read-w);margin-left:auto;margin-right:auto}
+  .art-banner>*{max-width:var(--read-w);margin-left:auto;margin-right:auto}
+  .inline-cta{max-width:var(--read-w);margin-left:auto;margin-right:auto}
+  .related{max-width:var(--read-w);margin-left:auto;margin-right:auto}
+  .sticky-in .btn{max-width:440px;margin-left:auto;margin-right:auto}
+  .sticky-phone{text-align:center}
+}
+@media(min-width:960px){
+  .posts{grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .hero{padding-top:58px;padding-bottom:54px}
+  .hero h1{font-size:33px}
+  .sec{padding:40px 28px}
 }

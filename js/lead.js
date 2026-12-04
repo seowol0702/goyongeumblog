@@ -68,4 +68,31 @@
     },{threshold:.1, rootMargin:'0px 0px -30px 0px'});
     for(var k=0;k<reveals.length;k++) io.observe(reveals[k]);
   }
+
+  /* 카테고리 필터 (메인에서만 동작) */
+  var chips = document.querySelectorAll('.cat-chip');
+  if(chips.length){
+    var postSecs = [];
+    var grids = document.querySelectorAll('.posts');
+    for(var g=0;g<grids.length;g++){ var sec = grids[g].closest ? grids[g].closest('section') : null; if(sec && postSecs.indexOf(sec)<0) postSecs.push(sec); }
+    for(var ci=0; ci<chips.length; ci++){
+      chips[ci].addEventListener('click', (function(chip){ return function(){
+        for(var m=0;m<chips.length;m++) chips[m].classList.remove('on');
+        chip.classList.add('on');
+        var cat = chip.textContent.trim();
+        var cards = document.querySelectorAll('.post-card');
+        for(var n=0;n<cards.length;n++){
+          var catEl = cards[n].querySelector('.pc-cat');
+          var t = catEl ? catEl.textContent.trim() : '';
+          cards[n].style.display = (cat==='전체' || t===cat) ? '' : 'none';
+        }
+        for(var s=0;s<postSecs.length;s++){
+          var secCards = postSecs[s].querySelectorAll('.post-card');
+          var vis = 0;
+          for(var v=0;v<secCards.length;v++){ if(secCards[v].style.display!=='none') vis++; }
+          postSecs[s].style.display = vis ? '' : 'none';
+        }
+      };})(chips[ci]));
+    }
+  }
 })();
